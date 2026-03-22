@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ApiGateway
+
+  cloud:
+    gateway:
+      routes:
+        #AUTH-SERVICE
+          - id: AuthenticationService
+            uri: http://localhost:8081
+            predicates:
+              - Path=/auth/**
+        #USER-SERVICE
+          - id: user-service
+            uri: http://localhost:8082
+            predicates:
+              - Path=/user/**,/kyc/**
+            filters:
+              - JwtAuthentication
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+

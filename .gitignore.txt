@@ -1,0 +1,14 @@
+# Java
+target/
+*.log
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+
+# Node (if frontend later)
+node_modules/
+
+# OS
+.DS_Store
